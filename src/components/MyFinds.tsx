@@ -8,6 +8,7 @@ import { LAND_LABEL, landWarning } from "@/lib/land";
 import { PERIOD_BY_ID, POINT_TYPE_BY_ID, type PeriodId } from "@/lib/pointTypes";
 import { formatBp } from "@/lib/timeline";
 import AddFindForm from "./AddFindForm";
+import TerrainControl from "./TerrainControl";
 import PeriodLegend, { PERIOD_COLOR_EXPRESSION } from "./PeriodLegend";
 import { setGeoJson, useMap } from "./useMap";
 
@@ -121,6 +122,7 @@ export default function MyFinds({ finds, onChanged }: { finds: Find[]; onChanged
       <div className="flex min-w-0 flex-col gap-3">
         <div className="map-box">
           <div ref={containerRef} className="h-full w-full" />
+          <TerrainControl map={map} />
           {adding && (
             <div className="card absolute left-3 top-3 !py-1.5 text-sm">
               {draft ? "Fill in the details. Click again to move the pin." : "Click the map where you found it. Zoom in first for accuracy."}

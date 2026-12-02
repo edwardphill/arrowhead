@@ -33,6 +33,10 @@ jobs:
           # Optional repository variables. Without them the site runs in demo mode on sample data.
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          # Optional: your own LiDAR hillshade tiles. Without them the map uses USGS 3DEP.
+          NEXT_PUBLIC_LIDAR_TILES_URL: ${{ vars.NEXT_PUBLIC_LIDAR_TILES_URL }}
+          NEXT_PUBLIC_LIDAR_ATTRIBUTION: ${{ vars.NEXT_PUBLIC_LIDAR_ATTRIBUTION }}
+          NEXT_PUBLIC_LIDAR_MAXZOOM: ${{ vars.NEXT_PUBLIC_LIDAR_MAXZOOM }}
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:

@@ -8,6 +8,7 @@ This first slice covers the private catalog and the community map. The marketpla
 
 - **My finds** (`/my`): sign in with an email link, click the map to add a find, pick its point type (which dates it), material, size, land status and sharing. Exact locations are readable only by their owner, enforced by row-level security.
 - **Community map** (`/`): everyone's shared finds as fixed H3 hexagons (resolution 4, about 28 miles across). A cell only appears with at least 3 finds from 2 contributors, and shared finds join the map 48 hours after they're added. A time slider filters by point-type age, and the "What changed" panel compares each window with the one before it: drift of the center of finds, new and vanished types, and average point length.
+- **LiDAR hillshade**: both maps have a "LiDAR hillshade" switch (bottom left) that lays shaded terrain under the finds, with a strength slider. It's off by default and the choice is remembered in the browser. See [LiDAR layer](#lidar-layer).
 - Finds on federal or tribal land (ARPA) and on state land are flagged when recorded and marked as never sellable.
 
 ## Live demo
@@ -26,6 +27,18 @@ To point the live site at a real Supabase project, add repository variables `NEX
 Skip steps 1 to 3 to run in demo mode.
 
 The basemap is OpenFreeMap's keyless Positron style.
+
+## LiDAR layer
+
+By default the hillshade comes from [USGS 3DEP](https://www.usgs.gov/3d-elevation-program), which is built from airborne LiDAR across most of the US (1 m resolution where LiDAR has been flown). It's keyless, so it works in demo mode and on GitHub Pages.
+
+To use your own LiDAR instead, turn it into hillshade tiles (for example `gdaldem hillshade` then `gdal2tiles.py`), host them anywhere that serves files over HTTPS with CORS (a bucket, Cloudflare R2, or a tile server), and set these at build time (in `.env.local`, or as repository variables passed in `pages.yml`):
+
+- `NEXT_PUBLIC_LIDAR_TILES_URL`: tile URL template with `{z}/{x}/{y}` (or `{bbox-epsg-3857}` for a WMS or ArcGIS image service)
+- `NEXT_PUBLIC_LIDAR_ATTRIBUTION`: credit shown on the map (optional)
+- `NEXT_PUBLIC_LIDAR_MAXZOOM`: deepest zoom your tiles go to (optional, default 18)
+
+The source is chosen in `src/lib/terrain.ts` and drawn by `src/components/TerrainControl.tsx`.
 
 ## Scripts
 
