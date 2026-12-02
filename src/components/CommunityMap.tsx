@@ -18,6 +18,7 @@ import {
   type CommunityCell,
   type TimeWindow,
 } from "@/lib/timeline";
+import TerrainControl from "./TerrainControl";
 import PeriodLegend, { PERIOD_COLOR_EXPRESSION } from "./PeriodLegend";
 import { setGeoJson, useMap } from "./useMap";
 
@@ -151,6 +152,7 @@ export default function CommunityMap() {
       <div className="flex min-w-0 flex-col gap-3">
         <div className="map-box">
           <div ref={containerRef} className="h-full w-full" />
+          <TerrainControl map={map} />
         </div>
         <div className="card flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
